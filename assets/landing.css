@@ -181,3 +181,8 @@
 }
 /* The curtain must take no layout space: its slot is empty on later runs, and the page would jump. */
 [data-testid="stMain"] [data-testid="stElementContainer"]:has(.splash) { position: absolute; }
+
+/* Landing page only: hide the toolbar the host adds (Fork, GitHub, menu). This stylesheet is not
+   loaded in the reader, so the buttons reappear there. */
+[data-testid="stToolbar"], [data-testid="stToolbarActions"], [data-testid="stToolbarActionButton"],
+[data-testid="stAppDeployButton"], [data-testid="stMainMenu"] { display: none !important; }
