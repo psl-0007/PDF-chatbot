@@ -11,6 +11,7 @@ import streamlit as st
 
 import config
 import ingestion
+import landing
 import retrieval
 
 STYLE_PATH = Path(__file__).parent / "assets" / "style.css"
@@ -69,15 +70,32 @@ if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = st.query_params.get("theme") == "dark"
 
 
-def remember_theme() -> None:
+def toggle_theme() -> None:
+    st.session_state.dark_mode = not st.session_state.dark_mode
     if st.session_state.dark_mode:
         st.query_params["theme"] = "dark"
     elif "theme" in st.query_params:
         del st.query_params["theme"]
 
 
-# Widget state is already populated at the top of a rerun, so the toggle
-# (rendered later, in the sidebar) controls the theme of this same run.
+# Every page load (including a reload) starts on the landing page.
+if "view" not in st.session_state:
+    st.session_state.view = "landing"
+    if "view" in st.query_params:   # left over in old bookmarks
+        del st.query_params["view"]
+
+
+def enter_reader() -> None:
+    st.session_state.view = "app"
+
+
+def show_cover() -> None:
+    st.session_state.view = "landing"
+    st.session_state.intro_done = True     # no curtain on the way back
+    st.session_state.landing_delay = 0.1   # no curtain on the way back
+
+
+# The button's callback runs before the script, so this already reflects the latest click.
 mode = "dark" if st.session_state.get("dark_mode", False) else "light"
 palette = {**THEMES[mode], **FIXED_COLOURS}
 css_vars = "".join(f"--{name}:{value};" for name, value in palette.items())
@@ -258,8 +276,8 @@ def render_sidebar() -> tuple[Counter, "st.delta_generator.DeltaGenerator"]:
         # otherwise the buttons below would reflect the conversation as it was before the answer.
         history_slot = st.container()
 
-        st.header("Appearance")
-        st.toggle("Dark mode", key="dark_mode", on_change=remember_theme)
+        st.divider()
+        st.button("Back to cover", key="to_cover", on_click=show_cover)
     return doc_counts, history_slot
 
 
@@ -397,6 +415,19 @@ def answer(query: str) -> None:
 
 
 # ---------- page ----------
+
+# Dark / light switch, pinned to the top right on every screen (position set in style.css).
+st.button(
+    ":material/light_mode:" if mode == "dark" else ":material/dark_mode:",
+    key="theme_btn",
+    on_click=toggle_theme,
+    help="Switch to light mode" if mode == "dark" else "Switch to dark mode",
+)
+
+if st.session_state.view == "landing":
+    landing.play_intro_once()   # opening curtain, once per page load
+    landing.render(on_enter=enter_reader)
+    st.stop()
 
 doc_counts, history_slot = render_sidebar()
 render_masthead(doc_counts)
