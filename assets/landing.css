@@ -1,0 +1,93 @@
+/* Landing page + opening animation. Colours come from the variables in app.py;
+   --d is the delay (set by landing.py) that waits for the opening curtain. */
+
+[data-testid="stMainBlockContainer"] { max-width: 920px; padding-top: 3.6rem; padding-bottom: 3rem; }
+
+@keyframes fadeUp   { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes drawLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes letterUp { from { opacity: 0; transform: translateY(.55em) rotate(6deg); } to { opacity: 1; transform: none; } }
+@keyframes bob      { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-8px) rotate(-.4deg); } }
+@keyframes spin     { from { opacity: 0; transform: rotate(-180deg) scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes ink      { from { width: 0; } to { width: var(--w); } }
+@keyframes curtain  { 0%, 78% { transform: translateY(0); } 100% { transform: translateY(-101%); visibility: hidden; } }
+@keyframes splashIn { from { opacity: 0; transform: translateY(12px); letter-spacing: .06em; } to { opacity: 1; transform: none; } }
+
+/* ---------- Opening curtain ---------- */
+.splash {
+  position: fixed; inset: 0; z-index: 1000001; display: grid; place-items: center;
+  background: var(--bg); pointer-events: none;
+  animation: curtain 2.5s cubic-bezier(.76, 0, .24, 1) forwards;
+}
+.splash-inner { text-align: center; width: min(80vw, 30rem); }
+.splash-rule { height: 3px; background: var(--text); transform-origin: center; animation: drawLine .8s cubic-bezier(.7, 0, .2, 1) both; }
+.splash-mark { color: var(--accent); font-size: 1.8rem; margin: 1rem 0 .2rem; font-family: 'Segoe UI Symbol', serif; animation: spin .9s .25s ease both; }
+.splash-title { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 8vw, 4rem); letter-spacing: -.03em; color: var(--text); animation: splashIn .9s .35s ease both; }
+.splash-title em { font-weight: 400; color: var(--accent); }
+.splash-sub { font-family: var(--ui); font-size: .68rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin: .3rem 0 1.2rem; animation: fadeUp .7s .8s ease both; }
+
+/* ---------- Cover ---------- */
+.cover { text-align: center; }
+.cover-line { height: 5px; background: var(--text); animation: drawLine .9s var(--d) cubic-bezier(.7, 0, .2, 1) both; }
+.cover-line.thin { height: 1px; }
+.cover-date {
+  display: flex; justify-content: space-between; padding: .55rem 0; font-family: var(--ui); font-size: .66rem; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--muted); animation: fadeUp .7s calc(var(--d) + .2s) both;
+}
+.cover .cover-title {
+  font-family: var(--display) !important; font-size: clamp(3.4rem, 11vw, 7.4rem) !important; font-weight: 700;
+  line-height: 1; letter-spacing: -.04em; color: var(--text); margin: 1.3rem 0 .4rem; padding: 0;
+}
+.cover-title .w { display: inline-block; white-space: nowrap; }
+.cover-title em { font-weight: 400; color: var(--accent); }
+.cover-title .ltr { display: inline-block; animation: letterUp .6s calc(var(--d) + .25s + var(--i) * .06s) cubic-bezier(.2, .8, .2, 1) both; }
+[data-testid="stMain"] .cover [data-testid="stHeaderActionElements"] { display: none; }
+
+.cover-orn { display: flex; align-items: center; gap: .9rem; max-width: 24rem; margin: .4rem auto .8rem; color: var(--accent); }
+.cover-orn .r { flex: 1; height: 1px; background: var(--text); opacity: .55; animation: drawLine .8s calc(var(--d) + .9s) both; }
+.cover-orn .r:first-child { transform-origin: right; }
+.cover-orn .r:last-child { transform-origin: left; }
+.cover-orn .f { font-size: 1.4rem; font-family: 'Segoe UI Symbol', 'DejaVu Sans', serif; animation: spin .8s calc(var(--d) + .9s) both; }
+[data-testid="stMarkdownContainer"] .cover-tag {
+  font-style: italic; font-size: 1.2rem; line-height: 1.55; color: var(--muted); max-width: 32rem; margin: 0 auto 1.1rem;
+  animation: fadeUp .8s calc(var(--d) + 1s) both;
+}
+
+/* Call to action */
+.st-key-enter_btn { animation: fadeUp .8s calc(var(--d) + 1.2s) both; }
+.st-key-enter_btn button {
+  background: var(--olive-dark); border: 1px solid var(--olive-dark); color: #FAF6EC; border-radius: 3px; padding: .8rem 1.4rem;
+  text-transform: uppercase; transition: background .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+.st-key-enter_btn button p { font-family: var(--ui); font-size: .8rem; font-weight: 600; letter-spacing: .18em; }
+.st-key-enter_btn button:hover { background: var(--crimson); border-color: var(--crimson); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(179, 32, 47, .28); }
+
+/* Floating example card */
+.specimen {
+  max-width: 24rem; margin: 2.4rem auto 2.2rem; padding: 1.1rem 1.4rem; background: var(--surface); border: 1px solid var(--hair);
+  border-left: 3px solid var(--accent); box-shadow: 0 16px 36px rgba(0, 0, 0, .12);
+  animation: fadeUp .9s calc(var(--d) + 1.4s) both, bob 6s calc(var(--d) + 2.4s) ease-in-out infinite;
+}
+.spec-label { font-family: var(--ui); font-size: .6rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+.spec-q { font-family: var(--display); font-style: italic; font-size: 1.25rem; color: var(--text); margin: .2rem 0 .7rem; }
+.spec-lines i { display: block; height: .45rem; margin-bottom: .45rem; background: var(--text); opacity: .16; --w: 100%; width: var(--w); animation: ink .9s calc(var(--d) + 2s) ease both; }
+.spec-lines i:nth-child(2) { --w: 90%; animation-delay: calc(var(--d) + 2.35s); }
+.spec-lines i:nth-child(3) { --w: 62%; animation-delay: calc(var(--d) + 2.7s); }
+.spec-note { font-size: .88rem; color: var(--text); border-top: 1px solid var(--hair); padding-top: .5rem; margin-top: .7rem; animation: fadeUp .6s calc(var(--d) + 3.3s) both; }
+.spec-note b { font-family: var(--display); font-style: italic; color: var(--accent); margin-right: .4rem; }
+.spec-note span { font-family: var(--ui); font-size: .72rem; color: var(--muted); margin-left: .4rem; }
+
+/* Three columns */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 4px double var(--text); }
+.feature { padding: 1.1rem 1.1rem .4rem; text-align: center; animation: fadeUp .8s calc(var(--d) + 1.6s + var(--n) * .2s) both; }
+.feature + .feature { border-left: 1px solid var(--hair); }
+.feature .num { font-family: var(--display); font-style: italic; font-size: 1.5rem; color: var(--accent); transition: transform .25s; }
+.feature:hover .num { transform: translateY(-4px) scale(1.15); }
+[data-testid="stMarkdownContainer"] .feature h3 { font-family: var(--display) !important; font-size: 1.25rem !important; font-weight: 600; color: var(--text); padding: .1rem 0 .2rem; margin: 0; }
+.feature h3 [data-testid="stHeaderActionElements"] { display: none; }
+[data-testid="stMarkdownContainer"] .feature p { font-size: .98rem; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) { .features { grid-template-columns: 1fr; } .feature + .feature { border-left: none; border-top: 1px solid var(--hair); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .splash { display: none; }
+  .cover *, .specimen, .specimen *, .feature, .st-key-enter_btn { animation: none !important; }
+}

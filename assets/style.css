@@ -51,6 +51,17 @@ span[role="img"][aria-label$="icon"] {
 :where([data-testid="stMain"]) { color: var(--text); }
 :where([data-testid="stMain"]) :where(h1, h2, h3, h4, p, li, label, span, div) { color: inherit; }
 
+/* ---------- Theme button, fixed top right ---------- */
+.st-key-theme_btn { position: fixed; top: .7rem; right: 1rem; z-index: 1000000; width: auto !important; }
+.st-key-theme_btn .stButton button {
+  width: 2.5rem; height: 2.5rem; min-height: 2.5rem; padding: 0; border-radius: 50%;
+  background: var(--surface); color: var(--text); border: 1px solid var(--text);
+  box-shadow: 0 4px 14px rgba(0,0,0,.14); transition: transform .35s, color .2s, border-color .2s;
+}
+.st-key-theme_btn .stButton button:hover { color: var(--accent); border-color: var(--accent); transform: rotate(25deg); }
+.st-key-theme_btn .stButton button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-testid="stToolbar"] { right: 4.2rem; }   /* keep Streamlit's own status widget clear of it */
+
 /* ---------- Masthead ---------- */
 .masthead { margin-bottom: 1.8rem; padding-bottom: 1.3rem; border-bottom: 4px double var(--text); }
 .dateline {
