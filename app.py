@@ -78,22 +78,21 @@ def toggle_theme() -> None:
         del st.query_params["theme"]
 
 
-# The landing page is shown first; ?view=app skips it, so a refresh stays in the reader.
+# Every page load (including a reload) starts on the landing page.
 if "view" not in st.session_state:
-    st.session_state.view = "app" if st.query_params.get("view") == "app" else "landing"
+    st.session_state.view = "landing"
+    if "view" in st.query_params:   # left over in old bookmarks
+        del st.query_params["view"]
 
 
 def enter_reader() -> None:
     st.session_state.view = "app"
-    st.query_params["view"] = "app"
 
 
 def show_cover() -> None:
     st.session_state.view = "landing"
     st.session_state.intro_done = True     # no curtain on the way back
     st.session_state.landing_delay = 0.1   # no curtain on the way back
-    if "view" in st.query_params:
-        del st.query_params["view"]
 
 
 # The button's callback runs before the script, so this already reflects the latest click.
@@ -426,6 +425,7 @@ st.button(
 )
 
 if st.session_state.view == "landing":
+    landing.play_intro_once()   # opening curtain, once per page load
     landing.render(on_enter=enter_reader)
     st.stop()
 

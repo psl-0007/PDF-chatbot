@@ -1,7 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');
+
 /* Landing page + opening animation. Colours come from the variables in app.py;
    --d is the delay (set by landing.py) that waits for the opening curtain. */
 
-[data-testid="stMainBlockContainer"] { max-width: 920px; padding-top: 3.6rem; padding-bottom: 3rem; }
+[data-testid="stMainBlockContainer"] { max-width: 920px; padding-top: 2.4rem; padding-bottom: 2rem; }
 
 @keyframes fadeUp   { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes drawLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -9,26 +11,13 @@
 @keyframes bob      { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-8px) rotate(-.4deg); } }
 @keyframes spin     { from { opacity: 0; transform: rotate(-180deg) scale(.3); } to { opacity: 1; transform: none; } }
 @keyframes ink      { from { width: 0; } to { width: var(--w); } }
-@keyframes curtain  { 0%, 78% { transform: translateY(0); } 100% { transform: translateY(-101%); visibility: hidden; } }
-@keyframes splashIn { from { opacity: 0; transform: translateY(12px); letter-spacing: .06em; } to { opacity: 1; transform: none; } }
-
-/* ---------- Opening curtain ---------- */
-.splash {
-  position: fixed; inset: 0; z-index: 1000001; display: grid; place-items: center;
-  background: var(--bg); pointer-events: none;
-  animation: curtain 2.5s cubic-bezier(.76, 0, .24, 1) forwards;
-}
-.splash-inner { text-align: center; width: min(80vw, 30rem); }
-.splash-rule { height: 3px; background: var(--text); transform-origin: center; animation: drawLine .8s cubic-bezier(.7, 0, .2, 1) both; }
-.splash-mark { color: var(--accent); font-size: 1.8rem; margin: 1rem 0 .2rem; font-family: 'Segoe UI Symbol', serif; animation: spin .9s .25s ease both; }
-.splash-title { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 8vw, 4rem); letter-spacing: -.03em; color: var(--text); animation: splashIn .9s .35s ease both; }
-.splash-title em { font-weight: 400; color: var(--accent); }
-.splash-sub { font-family: var(--ui); font-size: .68rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin: .3rem 0 1.2rem; animation: fadeUp .7s .8s ease both; }
 
 /* ---------- Cover ---------- */
 .cover { text-align: center; }
 .cover-line { height: 5px; background: var(--text); animation: drawLine .9s var(--d) cubic-bezier(.7, 0, .2, 1) both; }
 .cover-line.thin { height: 1px; }
+.cover-date .mid { color: var(--accent); }
+@media (max-width: 640px) { .cover-date .mid { display: none; } }
 .cover-date {
   display: flex; justify-content: space-between; padding: .55rem 0; font-family: var(--ui); font-size: .66rem; font-weight: 600;
   letter-spacing: .18em; text-transform: uppercase; color: var(--muted); animation: fadeUp .7s calc(var(--d) + .2s) both;
@@ -63,7 +52,7 @@
 
 /* Floating example card */
 .specimen {
-  max-width: 24rem; margin: 2.4rem auto 2.2rem; padding: 1.1rem 1.4rem; background: var(--surface); border: 1px solid var(--hair);
+  max-width: 24rem; margin: 0 auto; padding: 1.1rem 1.4rem; background: var(--surface); border: 1px solid var(--hair);
   border-left: 3px solid var(--accent); box-shadow: 0 16px 36px rgba(0, 0, 0, .12);
   animation: fadeUp .9s calc(var(--d) + 1.4s) both, bob 6s calc(var(--d) + 2.4s) ease-in-out infinite;
 }
@@ -87,7 +76,108 @@
 [data-testid="stMarkdownContainer"] .feature p { font-size: .98rem; color: var(--muted); line-height: 1.5; }
 @media (max-width: 640px) { .features { grid-template-columns: 1fr; } .feature + .feature { border-left: none; border-top: 1px solid var(--hair); } }
 
+/* =============== Doodles =============== */
+@keyframes sketch  { to { stroke-dashoffset: 0; } }
+@keyframes drift   { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-12px) rotate(calc(var(--r, 0deg) + 4deg)); } }
+@keyframes march   { to { background-position-x: 28px; } }
+@keyframes scrollx { to { transform: translateX(-50%); } }
+@keyframes wiggle  { 0%, 100% { transform: rotate(-6deg) translateX(0); } 50% { transform: rotate(-3deg) translateX(6px); } }
+
+.doodle { display: inline-block; color: var(--text); animation: drift calc(6s + var(--o) * .5s) ease-in-out infinite; }
+.doodle svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.doodle path, .squiggle path, .arrow path {
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: sketch 1.6s calc(var(--d) + .6s + var(--o, 0) * .25s) ease forwards;
+}
+.doodle.olive { color: var(--accent2); }
+
+.marginalia .doodle { position: fixed; width: clamp(70px, 8vw, 124px); aspect-ratio: 1; z-index: 1; pointer-events: none; opacity: .72; }
+.marginalia .doodle.small { width: clamp(34px, 3.4vw, 52px); color: var(--accent); }
+.m-l1 { left: 3.5vw; top: 13vh; --r: -9deg; }
+.m-l2 { left: 11vw;  top: 33vh; }
+.m-l3 { left: 2.5vw; top: 47vh; --r: 6deg; }
+.m-l4 { left: 6vw;   top: 76vh; --r: -4deg; }
+.m-r1 { right: 3.5vw; top: 17vh; --r: 8deg; }
+.marginalia .m-r2 { right: 9vw; top: 38vh; --r: -6deg; color: var(--accent); }
+.m-r3 { right: 2.5vw; top: 59vh; --r: 7deg; }
+.m-r4 { right: 7vw;   top: 80vh; --r: -8deg; }
+@media (max-width: 1240px) { .marginalia { display: none; } }
+
+/* hand-drawn underline + notes */
+.marked { position: relative; display: inline-block; color: var(--text); }
+.squiggle { position: absolute; left: 0; bottom: -.35rem; width: 100%; height: .6rem; color: var(--accent); overflow: visible; }
+.squiggle path { animation-delay: calc(var(--d) + 1.6s); }
+.nudge {
+  font-family: 'Caveat', cursive; font-size: 1.55rem; color: var(--accent); height: 0; position: relative; left: 2%; width: max-content;
+  display: flex; align-items: flex-start; gap: .3rem; animation: fadeUp .7s calc(var(--d) + 2s) both, point 1.5s calc(var(--d) + 2.9s) ease-in-out infinite;
+}
+/* `translate` (not transform) so it doesn't fight the fade-in */
+@keyframes point { 0%, 100% { translate: 0 0; } 50% { translate: 11px 3px; } }
+.nudge .arrow { width: 3.6rem; height: 2.4rem; margin-top: .75rem; }
+.nudge .arrow path { animation-delay: calc(var(--d) + 2.3s); animation-duration: .8s; }
+@media (max-width: 760px) { .nudge { display: none; } }
+
+.specimen-wrap { position: relative; max-width: 24rem; margin: 2.2rem auto 2.4rem; }
+.sticky {
+  position: absolute; left: calc(100% + 1rem); width: max-content; top: .4rem; font-family: 'Caveat', cursive; font-size: 1.4rem; line-height: 1.05; color: var(--accent2);
+  animation: fadeUp .7s calc(var(--d) + 3.4s) both, wiggle 5s calc(var(--d) + 4.2s) ease-in-out infinite;
+}
+@media (max-width: 1000px) { .sticky { position: static; width: auto; text-align: center; margin-top: .8rem; } }
+
+/* =============== Ticker =============== */
+.ticker { overflow: hidden; border-top: 1px solid var(--text); border-bottom: 1px solid var(--text); padding: .65rem 0; margin-bottom: 2.8rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.ticker .track { display: flex; width: max-content; animation: scrollx 34s linear infinite; }
+.ticker:hover .track { animation-play-state: paused; }
+.ticker span { font-family: var(--display); font-style: italic; font-size: 1.2rem; color: var(--text); white-space: nowrap; }
+.ticker b { color: var(--accent); font-weight: 400; font-size: .8rem; margin: 0 1.3rem; align-self: center; font-family: 'Segoe UI Symbol', serif; }
+
+/* =============== Sections =============== */
+.sec-head { text-align: center; margin: 1rem 0 1.4rem; }
+.kicker { font-family: var(--ui); font-size: .66rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
+.sec-title { font-family: var(--display); font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--text); line-height: 1.15; margin-top: .3rem; }
+.sec-title em { color: var(--accent); }
+
+/* how it works: four steps joined by a marching dashed line */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; position: relative; margin-bottom: 0; }
+.flow::before { content: ""; position: absolute; left: 12%; right: 12%; top: 2.4rem; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 14px, transparent 14px 28px); opacity: .6; animation: march 1.2s linear infinite; }
+.step { text-align: center; position: relative; }
+.step .doodle.inline { width: 4.8rem; height: 4.8rem; padding: .8rem; box-sizing: border-box; background: var(--bg); border: 1px solid var(--text); border-radius: 50%; position: relative; animation: none; }
+.step:nth-child(even) .doodle.inline { color: var(--accent2); }
+.step-no { font-family: var(--display); font-style: italic; color: var(--accent); margin-top: .5rem; }
+.step-title { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--text); }
+[data-testid="stMarkdownContainer"] .step p { font-size: .93rem; line-height: 1.45; color: var(--muted); margin: .2rem 0 0; }
+
+@media (max-width: 760px) {
+  .flow { grid-template-columns: 1fr; }
+  .flow::before { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .splash { display: none; }
+  .ticker .track, .doodle, .doodle *, .squiggle path, .arrow path, .nudge, .sticky, .flow::before { animation: none !important; stroke-dashoffset: 0 !important; }
   .cover *, .specimen, .specimen *, .feature, .st-key-enter_btn { animation: none !important; }
 }
+
+/* Lift the whole page into the blank band above the title; sizes and spacing are unchanged.
+   Wide screens only: on narrow ones the top-right theme button needs that space. */
+@media (min-width: 1100px) { [data-testid="stMain"] .cover { margin-top: -4.8rem; } }
+
+/* The lower half joins the same entrance sequence as the cover (title, tagline, button, card, then these). */
+@keyframes appear { from { opacity: 0; } }
+.ticker   { animation: fadeUp .8s calc(var(--d) + 1.6s) both; }
+.sec-head { animation: fadeUp .8s calc(var(--d) + 1.85s) both; }
+.step     { animation: fadeUp .7s calc(var(--d) + 2.1s + var(--n) * .25s) both; }
+.step .doodle path { animation-delay: calc(var(--d) + 2.3s + var(--n) * .25s); }
+.flow::before { animation: march 1.2s linear infinite, appear .8s calc(var(--d) + 2.1s) both; }
+@media (prefers-reduced-motion: reduce) { .ticker, .sec-head, .step, .flow::before { animation: none !important; } }
+
+/* ---------- Newspaper top bar: the lines above the title run edge to edge ---------- */
+[data-testid="stMain"] { overflow-x: clip; }   /* 100vw includes the scrollbar; don't scroll sideways for it */
+.cover-line, .cover-date { width: 100vw; margin-left: calc(50% - 50vw); }
+.cover-date { box-sizing: border-box; padding-left: 1.8rem; padding-right: 1.8rem; }
+@media (min-width: 1100px) {
+  [data-testid="stMain"] .cover { margin-top: -5.2rem; }          /* bar sits at the very top */
+  .cover-date { min-height: 2.9rem; align-items: center; padding-right: 5.4rem; }  /* room for the theme button */
+}
+/* The curtain must take no layout space: its slot is empty on later runs, and the page would jump. */
+[data-testid="stMain"] [data-testid="stElementContainer"]:has(.splash) { position: absolute; }
